@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #fffcf8;
+  --foreground: #241638;
+  --card: #ffffff;
+  --card-foreground: #241638;
+  --popover: #ffffff;
+  --popover-foreground: #241638;
+  --primary: #7041c8;
+  --primary-foreground: #ffffff;
+  --secondary: #b58af0;
+  --secondary-foreground: #241638;
+  --muted: #f5dceb;
+  --muted-foreground: #7a6890;
+  --accent: #f1e8ff;
+  --accent-foreground: #452477;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --border: #e9dcfb;
+  --input: #e9dcfb;
+  --ring: #7041c8;
+  --radius: 1rem;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #fffcf8;
+  color: #241638;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman",
+    serif;
+  letter-spacing: -0.01em;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9c6f5;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b58af0;
+}
+
+@keyframes sm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sm-fade-up {
+  animation: sm-fade-up 0.35s ease-out both;
+}
+
+.sm-gradient-primary {
+  background-image: linear-gradient(135deg, #7041c8 0%, #8b5fd9 55%, #b58af0 100%);
+}
+
+.sm-gradient-soft {
+  background-image: linear-gradient(135deg, #f5dceb 0%, #e9dcfb 100%);
+}
+
+.sm-shadow {
+  box-shadow: 0 10px 30px -12px rgba(112, 65, 200, 0.28);
+}
+
+.sm-shadow-soft {
+  box-shadow: 0 6px 20px -10px rgba(112, 65, 200, 0.22);
+}
+
+/* ---------- Global input styling ---------- */
+input,
+textarea,
+select {
+  color: #241638;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a795c0;
+  opacity: 1;
+}
+
+/* ---------- Global button safety ---------- */
+button {
+  color: inherit;
+}
+
+/* Ensure default (non-variant) buttons never render white-on-white */
+button[data-slot="button"]:not([data-variant]),
+button[data-slot="button"][data-variant="default"] {
+  background-color: #7041c8;
+  color: #ffffff;
+}
+button[data-slot="button"]:not([data-variant]):hover,
+button[data-slot="button"][data-variant="default"]:hover {
+  background-color: #5a2fa8;
+}
+
+/* ---------- Select / dropdown readability ---------- */
+[role="listbox"] [role="option"] {
+  color: #241638;
+}
+[role="listbox"] [role="option"][data-highlighted],
+[role="listbox"] [role="option"][data-selected] {
+  background-color: #f1e8ff;
+  color: #452477;
+}
+
+/* ---------- Tabs ---------- */
+[role="tab"][data-state="active"] {
+  background-color: #7041c8;
+  color: #ffffff;
+}
+[role="tab"][data-state="inactive"] {
+  color: #452477;
+}
+
+/* ---------- Switch ---------- */
+[role="switch"][data-state="checked"] {
+  background-color: #7041c8;
+}
+[role="switch"][data-state="unchecked"] {
+  background-color: #d9c6f5;
+}
+
+/* ---------- Radio ---------- */
+[role="radio"][data-state="checked"] {
+  border-color: #7041c8;
+  color: #7041c8;
+}
+
+/* ---------- Checkbox ---------- */
+[role="checkbox"][data-state="checked"] {
+  background-color: #7041c8;
+  border-color: #7041c8;
+  color: #ffffff;
+}
